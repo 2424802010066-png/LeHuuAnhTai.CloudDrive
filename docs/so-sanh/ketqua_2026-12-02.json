@@ -1,0 +1,50 @@
+{
+ "ngay_do": "2026-12-02",
+ "may": "vps-app-2424802010066 (2 vCPU, 4 GB RAM, Ubuntu 24.04, ESXi 8)",
+ "phuong_phap": "WebDAV goi truc tiep tren may (bo qua nginx/Cloudflare), curl, 3 luot xen ke, lay trung vi. Nextcloud: http://127.0.0.1:8080 (CSDL PostgreSQL TLS o vps-data, Redis). oCIS: https://localhost:9200 (TLS noi bo bat buoc, luu tru + chi muc tich hop). Script: scripts/kiem-thu/so_sanh_ocis.sh",
+ "phien_ban": {
+  "nextcloud": "34.0.6",
+  "ocis": "8.2.4"
+ },
+ "so_luot": {
+  "nextcloud": 3,
+  "ocis": 3
+ },
+ "trung_vi_giay": {
+  "nextcloud": {
+   "tai_len_100_tep_100KB": 25.54,
+   "tai_xuong_100_tep_100KB": 18.98,
+   "liet_ke_thu_muc_100_tep": 0.18,
+   "tai_len_1_tep_200MiB": 1.06,
+   "tai_xuong_1_tep_200MiB": 0.36
+  },
+  "ocis": {
+   "tai_len_100_tep_100KB": 6.25,
+   "tai_xuong_100_tep_100KB": 5.39,
+   "liet_ke_thu_muc_100_tep": 0.05,
+   "tai_len_1_tep_200MiB": 0.99,
+   "tai_xuong_1_tep_200MiB": 0.39
+  }
+ },
+ "toc_do_tep_lon_MiB_s": {
+  "nextcloud": {
+   "tai_len": 188.7,
+   "tai_xuong": 555.6
+  },
+  "ocis": {
+   "tai_len": 202.0,
+   "tai_xuong": 512.8
+  }
+ },
+ "ram_dinh_MiB": {
+  "nextcloud": 380,
+  "redis_cua_nextcloud": 16,
+  "ocis": 307
+ },
+ "anh_docker_MB": {
+  "nextcloud": 513,
+  "ocis": 86
+ },
+ "ocis_khoi_dong_s": 3.3,
+ "ghi_chu": "Ban goc tren may do ghi toc do theo cong thuc sai (chia them 1.048576) va phien ban oCIS dinh ky tu '?'; ban nay da tinh lai tu so trung vi. So lieu tung luot: luot_2026-12-02.txt"
+}

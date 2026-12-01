@@ -28,6 +28,8 @@ ansible/             site.yml + 6 vai trò: common, docker, data, mon, app, clou
   secrets.example.yml   mẫu file bí mật (bản thật KHÔNG có trong kho)
 scripts/tao_bi_mat.py   sinh bí mật ngẫu nhiên
 docs/                SLA.md, HUONG_DAN_SU_DUNG.md, POSTMORTEM.md, tailscale-acl.hujson
+  so-sanh/           số đo so sánh Nextcloud với oCIS (02/12/2026)
+scripts/kiem-thu/    kiểm thử tự động + so_sanh_ocis.sh (đo hiệu năng Nextcloud và oCIS)
 ```
 
 ## Dựng lại từ đầu
@@ -81,6 +83,18 @@ và `vSwitch-VPS` + port group `VPS-Net-2424802010066`; khóa SSH root của ESX
 | Dọn kho sao lưu | timer `don-sao-luu.timer` Chủ nhật 03:00 (vps-data, phía máy chủ vì kho append-only) |
 | Cập nhật Nextcloud | timer `nc-cap-nhat.timer` Chủ nhật 02:30 |
 | Giám sát | Gatus `http://vps-mon:8080` (qua VPN) / `https://status.<tên-miền>` |
+
+## So sánh với ownCloud oCIS (có số liệu)
+Đo trên cùng vps-app, WebDAV trực tiếp, trung vị 3 lượt (chi tiết: `docs/so-sanh/README.md`):
+
+| Chỉ số | Nextcloud 34 | oCIS 8.2 |
+|---|---|---|
+| Tải lên / tải xuống 100 tệp 100 KB | 25,5 s / 19,0 s | 6,3 s / 5,4 s |
+| Tải lên / tải xuống 1 tệp 200 MiB | 1,06 s / 0,36 s | 0,99 s / 0,39 s |
+| RAM cao nhất · ảnh Docker | 380 MiB · 513 MB | 307 MiB · 86 MB |
+
+Tệp lớn tương đương; nhiều tệp nhỏ oCIS nhanh hơn 3,5–4 lần. Vẫn chọn Nextcloud vì đủ tính năng đề yêu cầu ngay khi cài
+(hạn mức, chia sẻ link có mật khẩu + hạn dùng, 2FA, chống dò mật khẩu).
 
 ## Bảo mật
 - Không có mật khẩu, khóa, token nào trong kho: bí mật nằm ở `ansible/secrets.yml`, `.env` (0600) — đều trong `.gitignore`.
